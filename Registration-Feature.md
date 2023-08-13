@@ -12,7 +12,6 @@
 2. Add the **Gmail connector** to power apps.
 
 # Steps
-![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*vo-coBCLfaUscPcnzycK5g.png)
 
 **Step 1** 
 
