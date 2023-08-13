@@ -1,23 +1,23 @@
-## Welcome to the Powerapps-Login-And-Registration-Screen wiki!
+# Powerapps-Login-And-Registration-Screen
 
 ![](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*ri_IQr_oyxf2s7wx8enzGg.png)
 
 # Features include
 
 1. **Password validation:**
-Ensuring that passwords include uppercase, lowercase, numbers, and symbols.
+Ensure passwords include uppercase, lowercase, numbers, and symbols.
 
 2. **Unique username and email address:**
-Making sure that each user has a distinct username and email.
+Ensure users have distinct usernames and emails.
 
 3. **Gmail account requirement:**
-Allowing only Gmail accounts for registration.
+Ensure only Gmail accounts for registration.
 
 4. **Email confirmation code:**
-Sending a code for email confirmation that expires after 5 minutes.
+   Send confirmation code that expires after 5 minutes.
 
 5. **Password recovery:**
-Enabling users to recover their accounts if they forget their passwords.
+Enable users to recover their accounts if they forget their passwords.
 
 
 # When can a power app have a login screen?
@@ -41,9 +41,9 @@ New users are required to register or sign up on the app by providing the requir
 # Steps
 ![](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*vo-coBCLfaUscPcnzycK5g.png)
 
-1. Add two blank screens to the canvas and name the first screen the **Home Screen**. Paste the below codes in the **onVisible **and **Fill properties** of the **Home Screen**.
+1. Add two blank screens to the canvas and name the first screen the **Home Screen**. Paste the below codes in the **onVisible** and **Fill properties** of the **Home Screen**.
 
-**OnVisible**
+**OnVisible:**
 
 ` Set(gblShowErrorImage, false );
    ClearCollect(
@@ -62,33 +62,61 @@ New users are required to register or sign up on the app by providing the requir
       }
    );`
 
-**Fill**
+**Fill:**
 
 `ColorFade( RGBA(22, 255, 89, 1), 90%)`
 
 2. Add a **horizontal container** to the home screen and set its properties to the values below. This container should cover the entire width and height of the screen.
 
-* **Justify:** Center
-* **Align:** Center
-* **Width:** Parent.Width
-* **Height:** Parent.Height
-* **Gap:** 15
-* **Fill:** Transparent
+* **Justify:** `Center`
+* **Align:** `Center`
+* **Width:** `Parent.Width`
+* **Height:** `Parent.Height`
+* **Gap:** `15`
+* **Fill:** `Transparent`
 
 3. Add **two non-responsive containers** into the vertical container created in Step 1 and set their properties to the values provided below.
-Height: 720
-* **Align in container:** Set by container, Center
-* **Flexible width:** Off
-* **Width:** 650
-* **All paddings:** 0
-* **Border radius:** 8
-* **Drop shadow:** Bold
+* **Height:** `720`
+* **Align in container:** `Set by container` and `Center`
+* **Flexible width:** `Off`
+* **Width:** `650`
+* **All paddings:** `0`
+* **Border radius:** `8`
+* **Drop shadow:** `Bold`
 
 4. Add an **HTML Control** to the left-sided container and insert the code below into its **text property**. Set its **Height** and **Width** to desired values and add a desired image or background colour for the container background as shown in the image above.
 
-**HTML Text Property**
+**HTML Text Property:**
 
 `<div style= 'padding:15px;height:100px; width: "&Parent.Width &"px;  
 text-align:center; font-size:4.5em; font-family: Trebuchet MS; 
 font-weight:900'>Application Registration Demo</div>`
 
+5. Add a **blank vertical gallery** into the left-sided container as seen above and name it **MenuGallery**. Also, add a **button control** to the gallery template and adjust their **X** and **Y** properties to achieve a similar appearance to what is displayed above, then use the values provided below to set the other properties.
+
+* **Gallery Items:** `colMenuTable`
+* **Gallery On Select:**
+  `Switch(ThisItem.Name, "Log in", UpdateContext({locPasswordError: false}); Set(gblBlankEntry,false), "Register", UpdateContext({locUsernameError: false}); UpdateContext({locPasswordError: false});)`
+* **Button Text:** `ThisItems.Name`
+* **Button Fill:** `ColorFade(
+      Switch(
+          ThisItem.Name,
+          "Log in",
+          RGBA(
+              24,
+              156,
+              21,
+              1
+          ),
+          "Register",
+          RGBA(
+              26,
+              26,
+              26,
+              0.6
+          ),
+          "Forgot Password",
+          Color.OrangeRed
+      ),
+      -10%
+  )`
